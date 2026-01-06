@@ -14,12 +14,18 @@
     "lint:style:fix": "stylelint \"**/*.{css,less,scss}\" --fix",
     "lint:all": "pnpm run lint && pnpm run lint:prettier:check && pnpm run lint:style",
     "lint:all:fix": "pnpm run lint:fix && pnpm run lint:prettier && pnpm run lint:style:fix",
+    "commit": "git-cz",
     "prepare": "husky"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "packageManager": "pnpm@10.18.2",
+  "config": {
+    "commitizen": {
+      "path": "@commitlint/cz-commitlint"
+    }
+  },
   "lint-staged": {
     "*.{js,jsx,ts,tsx}": [
       "eslint --fix",
@@ -36,18 +42,21 @@
   "devDependencies": {
     "@commitlint/cli": "^20.3.0",
     "@commitlint/config-conventional": "^20.3.0",
+    "@commitlint/cz-commitlint": "^20.3.0",
     "@commitlint/types": "^20.2.0",
     "@eslint/js": "^9.39.2",
     "@stylistic/stylelint-plugin": "^4.0.0",
     "@trivago/prettier-plugin-sort-imports": "^6.0.1",
     "@types/node": "^25.0.3",
     "@types/react": "^19.2.7",
+    "commitizen": "^4.3.1",
     "eslint": "^9.39.2",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-prettier": "^5.5.4",
     "eslint-plugin-react": "^7.37.5",
     "globals": "^17.0.0",
     "husky": "^9.1.7",
+    "inquirer": "^9.3.8",
     "lint-staged": "^16.2.7",
     "postcss": "^8.5.6",
     "postcss-less": "^6.0.0",
