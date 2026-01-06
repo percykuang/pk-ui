@@ -1,11 +1,11 @@
 export const log = {
   error(message: string) {
-    console.log("❌ error：", message);
+    console.log('❌ error：', message);
   },
   success(message: string) {
-    console.log("✅ success：", message);
+    console.log('✅ success：', message);
   },
   warn(message: string) {
-    console.log("⚠️ warn：", message);
-  },
+    console.log('⚠️ warn：', message);
+  }
 };

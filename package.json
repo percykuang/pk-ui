@@ -6,13 +6,33 @@
   "type": "module",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
     "lint:prettier": "prettier --write \"**/*.{js,ts,mjs,mts,cjs,json,tsx,css,less,scss,vue,html,md}\"",
-    "lint:prettier:check": "prettier --check \"**/*.{js,ts,mjs,mts,cjs,json,tsx,css,less,scss,vue,html,md}\""
+    "lint:prettier:check": "prettier --check \"**/*.{js,ts,mjs,mts,cjs,json,tsx,css,less,scss,vue,html,md}\"",
+    "lint:style": "stylelint \"**/*.{css,less,scss}\"",
+    "lint:style:fix": "stylelint \"**/*.{css,less,scss}\" --fix",
+    "lint:all": "pnpm run lint && pnpm run lint:prettier:check && pnpm run lint:style",
+    "lint:all:fix": "pnpm run lint:fix && pnpm run lint:prettier && pnpm run lint:style:fix",
+    "prepare": "husky"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "packageManager": "pnpm@10.18.2",
+  "lint-staged": {
+    "*.{js,jsx,ts,tsx}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{css,less,scss}": [
+      "stylelint --fix",
+      "prettier --write"
+    ],
+    "*.{json,md,html}": [
+      "prettier --write"
+    ]
+  },
   "devDependencies": {
     "@eslint/js": "^9.39.2",
     "@stylistic/stylelint-plugin": "^4.0.0",
@@ -24,6 +44,8 @@
     "eslint-plugin-prettier": "^5.5.4",
     "eslint-plugin-react": "^7.37.5",
     "globals": "^17.0.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.2.7",
     "postcss": "^8.5.6",
     "postcss-less": "^6.0.0",
     "prettier": "^3.7.4",

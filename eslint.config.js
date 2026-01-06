@@ -13,9 +13,9 @@ export default [
   ...tseslint.configs.recommended,
   prettierConfig,
 
-  // React 应用
+  // 站点应用和 packages
   {
-    files: ['packages/app/**/*.{js,jsx,ts,tsx}'],
+    files: ['website/**/*.{js,jsx,ts,tsx}', 'packages/**/*.{js,jsx,ts,tsx}'],
     ...pluginReact.configs.flat.recommended,
     languageOptions: {
       globals: { ...globals.browser }
@@ -28,23 +28,32 @@ export default [
     }
   },
 
-  // Node.js 环境（库、配置文件）
-  {
-    files: [
-      'packages/lib/**/*.{js,ts}',
-      '**/webpack.config.ts',
-      '**/rollup.config.ts'
-    ],
-    languageOptions: {
-      globals: { ...globals.node }
-    }
-  },
-
   // Prettier 集成
   {
     plugins: { prettier: prettierPlugin },
     rules: {
       'prettier/prettier': 'error'
     }
+  },
+
+  // 1. 配置文件单独规则(如果有构建配置)
+  {
+    files: ['*.config.{js,ts}', 'scripts/**/*.{js,ts}'],
+    languageOptions: {
+      globals: { ...globals.node }
+    }
+  },
+
+  // 2. 测试文件规则(如果添加测试)
+  {
+    files: ['**/*.test.{js,jsx,ts,tsx}', '**/*.spec.{js,jsx,ts,tsx}'],
+    languageOptions: {
+      globals: { ...globals.jest } // 或 ...globals.vitest
+    }
+  },
+
+  // 3. 忽略构建产物
+  {
+    ignores: ['**/dist/**', '**/build/**', '**/.cache/**']
   }
 ];
