@@ -52,8 +52,8 @@ export default {
     'scope-enum': [2, 'always', allScopes],
     // scope 大小写
     'scope-case': [2, 'always', 'lower-case'],
-    // scope 可以为空
-    'scope-empty': [0],
+    // scope 必填
+    'scope-empty': [2, 'never'],
     // subject 大小写不做限制
     'subject-case': [0],
     // subject 不允许为空
