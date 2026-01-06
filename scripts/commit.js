@@ -23,7 +23,7 @@ if (!isRoot) {
 
 // 在根目录执行 git-cz
 try {
-  execSync('git-cz', {
+  execSync('pnpm exec git-cz', {
     stdio: 'inherit',
     cwd: rootDir // 总是在根目录执行
   });
