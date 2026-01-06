@@ -111,7 +111,33 @@ export default {
         }
       },
       scope: {
-        description: '此更改的范围是什么（例如组件或文件名）'
+        description: '此更改影响的范围',
+        enum: {
+          website: {
+            description: '🌐 文档网站',
+            title: 'Website'
+          },
+          ui: {
+            description: '🎨 UI 组件',
+            title: 'UI Components'
+          },
+          hooks: {
+            description: '🪝 React Hooks',
+            title: 'Hooks'
+          },
+          utils: {
+            description: '🛠️  工具函数',
+            title: 'Utils'
+          },
+          config: {
+            description: '⚙️  配置文件',
+            title: 'Config'
+          },
+          deps: {
+            description: '📦 依赖更新',
+            title: 'Dependencies'
+          }
+        }
       },
       subject: {
         description: '简短描述此次变更内容'
