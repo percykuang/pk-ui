@@ -1,0 +1,29 @@
+{
+  "compileOnSave": true,
+  "include": ["./packages/**/*"],
+  "exclude": ["**/node_modules", "**/dist"],
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "jsxImportSource": "react", // 明确 JSX 依赖的 React 来自模块（而非全局）
+    // 2. 升级模块解析（React 19 推荐，避免解析到全局 UMD）
+    "moduleResolution": "Bundler",
+    "target": "ESNext",
+    "useDefineForClassFields": true,
+    "module": "ESNext",
+    "lib": ["ESNext", "DOM"],
+    "strict": true, // 开启严格类型检查
+    "sourceMap": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true, // 配合 Vite 等工具必须开启
+    "esModuleInterop": true, // 兼容 CommonJS 模块
+    "noEmit": true, // 根目录不直接编译，由子包单独编译
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+    "noImplicitReturns": false,
+    "skipLibCheck": true,
+    "baseUrl": ".", // 基础路径
+    "paths": {
+      "@/*": ["./packages/*/src"] // 别名配置（方便子包引用公共库）
+    }
+  }
+}
