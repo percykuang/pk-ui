@@ -22,5 +22,5 @@
   // TypeScript
   "typescript.tsdk": "node_modules/typescript/lib",
   // cSpell
-  "cSpell.words": ["trivago"]
+  "cSpell.words": ["autodocs", "changesets", "rspress", "trivago"]
 }

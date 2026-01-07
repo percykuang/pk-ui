@@ -26,3 +26,10 @@ coverage
 # Misc
 .env
 .env.local
+
+# Storybook
+storybook-static
+
+# Rspress
+website_build
+.rspress

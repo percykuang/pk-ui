@@ -1,7 +1,7 @@
 {
-  "name": "@pk/hooks",
+  "name": "@dew-ui/hooks",
   "version": "0.0.1",
-  "description": "React Hooks 库",
+  "description": "Dew UI - React Hooks library",
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",

@@ -1,7 +1,7 @@
 {
-  "name": "@pk/utils",
+  "name": "@dew-ui/utils",
   "version": "0.0.1",
-  "description": "工具函数库",
+  "description": "Dew UI - Utility functions library",
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
