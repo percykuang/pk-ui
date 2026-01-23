@@ -27,7 +27,7 @@ export const Button: React.FC<ButtonProps> = ({
         onClick(e);
       }
     },
-    [disabled]
+    [disabled, onClick]
   );
 
   return (

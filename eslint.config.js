@@ -1,19 +1,18 @@
-// @ts-check
 import js from '@eslint/js';
 import prettierConfig from 'eslint-config-prettier';
 import prettierPlugin from 'eslint-plugin-prettier';
 import pluginReact from 'eslint-plugin-react';
+import pluginReactHooks from 'eslint-plugin-react-hooks';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
-/** @type {import('eslint').Linter.Config[]} */
 export default [
   // 基础规则
   js.configs.recommended,
   ...tseslint.configs.recommended,
   prettierConfig,
 
-  // 站点应用和 packages
+  // 站点应用和 packages - React 配置
   {
     files: ['website/**/*.{js,jsx,ts,tsx}', 'packages/**/*.{js,jsx,ts,tsx}'],
     ...pluginReact.configs.flat.recommended,
@@ -35,6 +34,18 @@ export default [
         }
       ],
       'no-console': ['warn', { allow: ['warn', 'error'] }]
+    }
+  },
+
+  // React Hooks 配置
+  {
+    files: ['website/**/*.{js,jsx,ts,tsx}', 'packages/**/*.{js,jsx,ts,tsx}'],
+    plugins: {
+      'react-hooks': pluginReactHooks
+    },
+    rules: {
+      'react-hooks/rules-of-hooks': 'error',
+      'react-hooks/exhaustive-deps': 'warn'
     }
   },
 

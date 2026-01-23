@@ -1,6 +1,6 @@
 {
   "name": "@dew-ui/react",
-  "version": "0.0.2",
+  "version": "0.1.1",
   "description": "Dew UI - React component library",
   "type": "module",
   "main": "./dist/index.cjs",
@@ -29,7 +29,7 @@
     "build": "tsup",
     "build:prod": "BUILD_ENV=production tsup",
     "dev": "tsup --watch",
-    "publish": "npm publish",
+    "pub": "npm publish",
     "test": "echo \"Error: no test specified\" && exit 1",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build"

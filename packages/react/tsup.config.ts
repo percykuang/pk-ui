@@ -3,6 +3,7 @@ import path from 'node:path';
 
 import { defineConfig } from 'tsup';
 
+import { addExtensionToImports } from './helpers/addExtensionToImports';
 import { lessExtractPlugin } from './plugins/esbuild-plugin-less-extract';
 
 const isProd = process.env.BUILD_ENV === 'production';
@@ -35,7 +36,11 @@ export default defineConfig([
     clean: true,
     sourcemap: !isProd,
     bundle: false,
-    external: ['react', 'react-dom']
+    external: ['react', 'react-dom'],
+    async onSuccess() {
+      const distDir = path.resolve(__dirname, 'dist');
+      addExtensionToImports(distDir);
+    }
   },
   // 按组件分包（CSS 独立提取）
   {
