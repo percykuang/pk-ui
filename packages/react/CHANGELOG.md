@@ -1,5 +1,11 @@
 # @dew-ui/react
 
+## 0.1.6
+
+### Patch Changes
+
+- 52f5ed4: test Granular Access Token
+
 ## 0.1.5
 
 ### Patch Changes
