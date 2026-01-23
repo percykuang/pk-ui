@@ -1,5 +1,11 @@
 # @dew-ui/react
 
+## 0.1.2
+
+### Patch Changes
+
+- 5857377: add log
+
 ## 0.0.2
 
 ### Patch Changes
