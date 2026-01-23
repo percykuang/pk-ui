@@ -1,5 +1,11 @@
 # @dew-ui/react
 
+## 0.1.4
+
+### Patch Changes
+
+- d4bd22c: test trusted publishing
+
 ## 0.1.3
 
 ### Patch Changes
