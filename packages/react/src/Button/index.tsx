@@ -24,6 +24,8 @@ export const Button: React.FC<ButtonProps> = ({
   const handleClick = useCallback(
     (e: React.MouseEvent) => {
       if (!disabled) {
+        // eslint-disable-next-line no-console
+        console.log('我被点击了');
         onClick(e);
       }
     },
