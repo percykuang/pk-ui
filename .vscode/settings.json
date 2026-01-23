@@ -20,7 +20,5 @@
   "stylelint.enable": true,
   "stylelint.validate": ["css", "less", "postcss"],
   // TypeScript
-  "typescript.tsdk": "node_modules/typescript/lib",
-  // cSpell
-  "cSpell.words": ["autodocs", "changesets", "rspress", "trivago"]
+  "typescript.tsdk": "node_modules/typescript/lib"
 }

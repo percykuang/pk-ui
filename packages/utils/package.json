@@ -24,10 +24,23 @@
   "scripts": {
     "build": "tsup",
     "dev": "tsup --watch",
+    "publish": "npm publish",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "keywords": [
+    "utils",
+    "dew-ui"
+  ],
+  "author": "Percy Kuang",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/percykuang/dew-ui",
+    "directory": "packages/utils"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
   "packageManager": "pnpm@10.18.2"
 }

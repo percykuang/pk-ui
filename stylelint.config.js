@@ -2,6 +2,7 @@
 
 /** @type {import('stylelint').Config} */
 export default {
+  customSyntax: 'postcss-less',
   // 1. 继承 Less 标准规则
   extends: [
     'stylelint-config-standard' // 基础规则
@@ -9,7 +10,7 @@ export default {
   ],
 
   // 2. 插件
-  plugins: ['@stylistic/stylelint-plugin', 'stylelint-order'],
+  plugins: ['@stylistic/stylelint-plugin', 'stylelint-order', 'stylelint-less'],
 
   // 3. 自定义规则
   rules: {
@@ -184,6 +185,17 @@ export default {
     // 允许空文件
     'no-empty-source': null,
 
+    'declaration-property-value-no-unknown': [
+      true,
+      {
+        propertiesSyntax: {
+          color: '<color> | fade( <color> , <percentage> )',
+          'background-color': '<color> | fade( <color> , <percentage> )',
+          'border-color': '<color> | fade( <color> , <percentage> )'
+        }
+      }
+    ],
+
     // 关闭一些过于严格的规则
     'declaration-empty-line-before': null,
     'no-descending-specificity': null,
@@ -202,9 +214,13 @@ export default {
 
   // 4. 忽略文件
   ignoreFiles: [
-    'dist/**',
-    'build/**',
-    'node_modules/**',
+    '**/dist/**',
+    '**/build/**',
+    '**/node_modules/**',
+    '**/.rspress/**',
+    '**/.next/**',
+    '**/coverage/**',
+    '**/website_build/**',
     '**/*.js',
     '**/*.jsx',
     '**/*.ts',

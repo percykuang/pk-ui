@@ -17,9 +17,9 @@
     "isolatedModules": true, // 配合 Vite 等工具必须开启
     "esModuleInterop": true, // 兼容 CommonJS 模块
     "noEmit": true, // 根目录不直接编译，由子包单独编译
-    "noUnusedLocals": false,
-    "noUnusedParameters": false,
-    "noImplicitReturns": false,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noImplicitReturns": true,
     "skipLibCheck": true,
     "baseUrl": ".", // 基础路径
     "paths": {

@@ -1,10 +1,124 @@
-.button {
-  top: 1px;
-  bottom: 2px;
-  margin: 2px;
-  color: #f00;
-}
+.dew-button {
+  display: inline-block;
+  height: 32px;
+  padding: 0 16px;
+  font-size: 14px;
+  border: none;
+  border-radius: 4px;
+  outline: none;
+  transition: background-color 0.3s ease;
+  cursor: pointer;
+  box-sizing: border-box;
 
-.a {
-  color: #f00;
+  &-type {
+    &-default {
+      color: rgb(0 0 0 / 88%);
+      background-color: #fff;
+      border: 1px solid rgb(217 217 217);
+
+      &:hover {
+        color: #3370ff;
+        border-color: #3370ff;
+      }
+    }
+
+    &-primary {
+      color: #fff;
+      background-color: #3370ff;
+
+      &:hover {
+        background-color: #4096ff;
+        border-color: transparent;
+      }
+    }
+
+    &-dashed {
+      color: rgb(0 0 0 / 88%);
+      background-color: #fff;
+      border: 1px dashed rgb(217 217 217);
+
+      &:hover {
+        color: #3370ff;
+        border-color: #3370ff;
+      }
+    }
+
+    &-text {
+      color: rgb(0 0 0 / 88%);
+      background-color: #fff;
+      border: none;
+
+      &:hover {
+        background-color: rgb(0 0 0 / 4%);
+      }
+
+      // 关键修改1：text类型按钮禁用时的样式
+      .dew-button-disabled& {
+        color: rgb(0 0 0 / 25%); // 文字色继承禁用态
+        background-color: transparent; // 背景透明
+        border-color: transparent; // 边框透明（text类型本就无边框，兜底）
+        cursor: not-allowed;
+
+        &:hover {
+          color: rgb(0 0 0 / 25%);
+          background-color: transparent; // hover时也保持透明
+          border-color: transparent;
+        }
+      }
+    }
+
+    &-link {
+      color: #3370ff;
+      background-color: #fff;
+      border: none;
+
+      &:hover {
+        color: fade(#3370ff, 80%);
+      }
+
+      // 关键修改2：link类型按钮禁用时的样式
+      .dew-button-disabled& {
+        color: rgb(0 0 0 / 25%); // 文字色继承禁用态
+        background-color: transparent; // 背景透明
+        border-color: transparent; // 边框透明
+        cursor: not-allowed;
+
+        &:hover {
+          color: rgb(0 0 0 / 25%);
+          background-color: transparent; // hover时也保持透明
+          border-color: transparent;
+        }
+      }
+    }
+  }
+
+  &-size {
+    &-small {
+      height: 28px;
+      font-size: 14px;
+    }
+
+    &-default {
+      font-size: 14px;
+    }
+
+    &-large {
+      height: 36px;
+      padding: 0 19px;
+      font-size: 16px;
+    }
+  }
+
+  &-disabled {
+    color: rgb(0 0 0 / 25%);
+    background-color: rgb(0 0 0 / 4%);
+    border-color: #d9d9d9;
+    cursor: not-allowed;
+
+    &:hover {
+      color: rgb(0 0 0 / 25%);
+      background-color: rgb(0 0 0 / 4%);
+      border-color: #d9d9d9;
+    }
+  }
 }

@@ -32,19 +32,74 @@ type Story = StoryObj<typeof meta>;
  * 默认按钮
  */
 export const Default: Story = {
-  args: {}
+  args: {
+    children: '默认按钮'
+  }
 };
 
 /**
  * 主要按钮
  */
 export const Primary: Story = {
-  args: {}
+  args: {
+    type: 'primary',
+    children: '主要按钮'
+  }
 };
 
 /**
- * 次要按钮
+ * 虚线按钮
  */
-export const Secondary: Story = {
-  args: {}
+export const Dashed: Story = {
+  args: {
+    type: 'dashed',
+    children: '虚线按钮'
+  }
+};
+
+/**
+ * 文本按钮
+ */
+export const Text: Story = {
+  args: {
+    type: 'text',
+    children: '文本按钮'
+  }
+};
+
+/**
+ * 链接按钮
+ */
+export const Link: Story = {
+  args: {
+    type: 'link',
+    children: '链接按钮'
+  }
+};
+
+export const Small: Story = {
+  args: {
+    size: 'small',
+    children: 'Small'
+  }
+};
+
+export const Medium: Story = {
+  args: {
+    children: 'Medium'
+  }
+};
+
+export const Large: Story = {
+  args: {
+    size: 'large',
+    children: 'Large'
+  }
+};
+
+export const Disabled: Story = {
+  args: {
+    disabled: true,
+    children: '按钮'
+  }
 };
